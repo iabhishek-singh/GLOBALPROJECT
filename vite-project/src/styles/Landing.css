@@ -1,0 +1,106 @@
+/* Full-screen animated gradient background */
+body,
+html,
+#root {
+    font-family: 'Poppins', sans-serif;
+    width: 100vw;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* Background gradient layer */
+.animated-gradient {
+    position: absolute;
+    /* change from fixed */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100%;
+    background: linear-gradient(270deg, #3b82f6, #ec4899, #8b5cf6, #3b82f6);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    z-index: -1;
+    /* behind content */
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Optional: prevent scrollbars from small overflow */
+/* For h2 */
+/* Typing effect */
+/* Typing effect starting from center */
+.typing-effect {
+    font-family: 'Inter', sans-serif;
+    font-size: 2rem;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 3px solid white;
+    /* cursor */
+    width: 0;
+    display: inline-block;
+    text-align: center;
+    animation: typing 3s steps(12) forwards;
+    /* steps = number of characters */
+    margin-top: 0.5rem;
+}
+
+/* Hide cursor after typing */
+.typing-effect.done {
+    border-right: none;
+}
+
+/* Typing keyframes */
+@keyframes typing {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 12ch;
+    }
+
+    /* match number of characters */
+}
+
+/* Hover effect for buttons */
+.button-effect {
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.button-effect::after {
+    content: "";
+    position: absolute;
+    width: 300%;
+    height: 300%;
+    top: 50%;
+    left: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    transform: translate(-50%, -50%) scale(0);
+    border-radius: 50%;
+    transition: all 0.5s ease;
+}
+
+.button-effect:hover::after {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.button-effect:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
