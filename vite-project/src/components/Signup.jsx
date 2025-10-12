@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import axios from "axios";
-import "../styles/Signup.css"; // Stylesheet
+import { useNavigate } from "react-router-dom";
+import "../styles/Signup.css";
 
 export default function Signup() {
   const [formData, setFormData] = useState({
@@ -9,43 +10,42 @@ export default function Signup() {
     password: "",
   });
 
-  // Handle input change
+  const navigate = useNavigate();
+
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const { username, email, password } = formData; // ✅ Destructure state
-
     try {
-      const res = await axios.post("/api/auth/register", {
-        username,
-        email,
-        password,
-      });
-
-      alert("Registration successful!");
-      console.log("✅ Response:", res.data);
-      // Optionally: redirect to login page
-      // window.location.href = "/login";
-    } catch (error) {
-      console.error(
-        "❌ Registration error:",
-        error.response?.data || error.message
+      const res = await axios.post(
+        "http://localhost:5000/api/auth/register",
+        formData,
+        {
+          headers: { "Content-Type": "application/json" },
+        }
       );
 
-      // Show backend message if available
-      alert(error.response?.data?.message || "Registration failed!");
+      console.log("Backend response:", res.data);
+
+      if (res.data.success) {
+        alert(res.data.message); // show success message from backend
+        navigate("/login"); // redirect to login page
+      } else {
+        alert(res.data.message); // show backend error message
+      }
+    } catch (error) {
+      console.error("Axios error:", error.response?.data || error.message);
+      alert(error.response?.data?.message || "Registration failed!"); // show exact backend error if available
     }
   };
 
   return (
     <div className="signup-container">
       <div className="signup-card">
-        <h2 className="signup-title">Create Account ✨</h2>
+        <h2 className="signup-title">Create Account</h2>
         <p className="signup-subtitle">Join our community and get started</p>
 
         <form onSubmit={handleSubmit} className="space-y-5 w-full">
